@@ -3,8 +3,14 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 ## Getting Started
 
 First, run the development server:
+```bash
+#for docker run
+docker-compose -f ./docker-compose.yaml up --build
+```
 
 ```bash
+docker-compose -f ./docker-compose.yaml up --build
+# or
 npm run dev
 # or
 yarn dev
