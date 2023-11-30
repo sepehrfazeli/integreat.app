@@ -1,11 +1,12 @@
 version: '3'
 services:
-  nextjs:
+  integreat-app:
     build:
       context: .
       dockerfile: Dockerfile
-    image: integreat-app:latest
-    container_name: integreat-docker-app
+    image: integreat-app
+    container_name: integreat-app
+    restart: unless-stopped
     ports:
       - '3000:3000'
     volumes:
