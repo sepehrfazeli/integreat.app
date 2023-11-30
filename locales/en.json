@@ -1,0 +1,18 @@
+{
+    "card": {
+        "name": "Card"
+    },
+    "Welcome": {
+        "name": "Welcome"
+    },
+    "Everyday life": {
+        "name": "Everyday life"
+    },
+    "Health" : {
+        "name": "Health"
+    },
+    "Local information" : {
+        "name": "Local information"
+    }
+}
+
