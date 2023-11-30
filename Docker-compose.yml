@@ -4,8 +4,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: nextjs-docker-app:latest
-    container_name: nextjs-docker-app
+    image: integreat.app:latest
+    container_name: integreat-docker-app
     ports:
       - '3000:3000'
     volumes:
