@@ -10,7 +10,7 @@ const Header: React.FC = () => {
         i18n.changeLanguage(i18n.language === 'en' ? 'de' : 'en');
     };
     return (
-        <header className="flex justify-between p-4 border-b border-gray-300 w-full">
+        <header className="flex justify-between p-4 border-b border-gray-300 w-full shadow-md">
             <div>
                 <img src="/app-logo.png" alt="Logo" className="h-8" />
             </div>
