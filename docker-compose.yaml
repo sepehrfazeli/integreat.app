@@ -1,4 +1,4 @@
-version: '3'
+version: '3.8'
 services:
   integreat-app:
     build:
@@ -13,3 +13,17 @@ services:
       - .:/app
       - /app/node_modules
     command: npm run dev
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo
+    container_name: mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: 123
+      MONGO_INITDB_DATABASE: myDatabase
+    volumes:
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    ports:
+      - '27017:27017'
