@@ -3,19 +3,22 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import dbConnect from '../../utils/dbConnect';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  const { db, client } = await dbConnect();
+  const { client } = await dbConnect();
+
+  // Connect to the 'users' database
+  const db = client.db('users');
 
   if (req.method === 'POST') {
     const { username, password } = req.body;
 
-    // Get the users collection
-    const collection = db.collection('users');
+    // Get the 'myUsers' collection
+    const collection = db.collection('myUsers');
 
     // Find the user with the given username
-    const user = await collection.findOne({ username });
+    const user = await collection.findOne({ name: username });
 
     // Check the password
-    if (user && user.password === password) {
+    if (user && user.pass === password) {
       res.status(200).json({ status: 'Logged in' });
     } else {
       res.status(401).json({ status: 'Invalid credentials' });

@@ -6,7 +6,14 @@ const client = new MongoClient(process.env.MONGODB_URI, {
 });
 
 export default async function dbConnect() {
-    if (!client.isConnected()) await client.connect();
-    const db = client.db(process.env.DB_NAME); // database name
-    return { db, client };
+    try {
+        // console.log('MongoDB URI:', process.env.MONGODB_URI);
+        // console.log('Database name:', process.env.DB_NAME);
+
+        await client.connect();
+        const db = client.db(process.env.DB_NAME); // database name
+        return { db, client };
+    } catch (error) {
+        console.error('Failed to connect to the database', error);
+    }
 }
