@@ -22,6 +22,5 @@ var myUsers = usersDb.getCollection('myUsers');
 
 // Add documents to the 'myUsers' collection
 myUsers.insertMany([
-  { name: 'admin', pass: 'admin', email: 'admin@example.com' },
-  { name: 'sepehr', pass: '123', email: 'sepehr@example.com' }
+  { name: 'admin', pass: 'admin', email: 'admin@example.com' }
 ]);

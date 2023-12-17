@@ -29,6 +29,11 @@ const LoginPage: React.FC = () => {
         }
     };
 
+    const handleSignup = () => {
+        // Redirect to the signup page
+        router.push('/signup');
+    };
+
     return (
         <div className="flex flex-col items-center justify-center min-h-screen bg-gray-200 text-black">
             <h1 className="text-4xl font-bold mb-8">Login</h1>
@@ -50,6 +55,12 @@ const LoginPage: React.FC = () => {
                 <button type="submit" className="w-full px-3 py-2 bg-blue-600 text-white rounded-md">
                     Login
                 </button>
+                <p className="mt-4 text-center">
+                    Don't have an account? 
+                    <a onClick={handleSignup} className="text-blue-500 cursor-pointer">
+                        Sign Up
+                    </a>
+                </p>
             </form>
         </div>
     );
