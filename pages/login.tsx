@@ -4,12 +4,14 @@ import { useRouter } from 'next/router';
 import { useDispatch } from 'react-redux';
 import { login } from '../redux/userSlice'; // Import the login action
 import { XCircleIcon } from '@heroicons/react/24/solid'; // Import the XIcon component
+import { useTranslation } from 'react-i18next';
 
 const LoginPage: React.FC = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const router = useRouter();
     const dispatch = useDispatch();
+    const { t } = useTranslation();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -46,34 +48,34 @@ const LoginPage: React.FC = () => {
     return (
         <div className="flex flex-col items-center justify-center min-h-screen bg-gray-200 text-black">
             <div className="absolute top-4 right-4">
-                <XCircleIcon 
+                <XCircleIcon
                     onClick={() => router.push('/')} // Navigate to the home page when the XIcon is clicked
                     className="h-6 w-6 text-gray-500 cursor-pointer"
                 />
             </div>
-            <h1 className="text-4xl font-bold mb-8">Login</h1>
+            <h1 className="text-4xl font-bold mb-8">{t(`login.name`)}</h1>
             <form onSubmit={handleSubmit} className="w-64">
                 <input
                     type="text"
-                    placeholder="Username"
+                    placeholder={t(`username.name`)}
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     className="mb-4 w-full px-3 py-2 border border-gray-300 rounded-md"
                 />
                 <input
                     type="password"
-                    placeholder="Password"
+                    placeholder={t(`password.name`)}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="mb-4 w-full px-3 py-2 border border-gray-300 rounded-md"
                 />
                 <button type="submit" className="w-full px-3 py-2 bg-blue-600 text-white rounded-md">
-                    Login
+                    {t(`login.name`)}
                 </button>
                 <p className="mt-4 text-center">
-                    Don't have an account? 
+                    {t(`sign_up_question.name`)}
                     <a onClick={handleSignup} className="text-blue-500 cursor-pointer">
-                        Sign Up
+                        {t(`sign_up.name`)}
                     </a>
                 </p>
             </form>

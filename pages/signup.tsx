@@ -2,12 +2,14 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
 import { XCircleIcon } from '@heroicons/react/24/solid'; // Import the XIcon component
+import { useTranslation } from 'react-i18next';
 
 const SignupPage: React.FC = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [email, setEmail] = useState('');
     const router = useRouter();
+    const { t } = useTranslation();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -45,18 +47,18 @@ const SignupPage: React.FC = () => {
                     className="h-6 w-6 text-gray-500 cursor-pointer"
                 />
             </div>
-            <h1 className="text-4xl font-bold mb-8">Sign Up</h1>
+            <h1 className="text-4xl font-bold mb-8">{t(`sign_up.name`)}</h1>
             <form onSubmit={handleSubmit} className="w-64">
                 <input
                     type="text"
-                    placeholder="Username"
+                    placeholder={t(`username.name`)}
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     className="mb-4 w-full px-3 py-2 border border-gray-300 rounded-md"
                 />
                 <input
                     type="password"
-                    placeholder="Password"
+                    placeholder={t(`password.name`)}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="mb-4 w-full px-3 py-2 border border-gray-300 rounded-md"
@@ -69,12 +71,12 @@ const SignupPage: React.FC = () => {
                     className="mb-4 w-full px-3 py-2 border border-gray-300 rounded-md"
                 />
                 <button type="submit" className="w-full px-3 py-2 bg-blue-600 text-white rounded-md">
-                    Sign Up
+                    {t(`sign_up.name`)}
                 </button>
                 <p className="mt-4 text-center">
                     Already have an account? 
                     <a onClick={handleLogin} className="text-blue-500 cursor-pointer">
-                        Login
+                        {t(`login.name`)}
                     </a>
                 </p>
             </form>

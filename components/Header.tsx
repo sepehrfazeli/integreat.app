@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState, AppDispatch } from '../redux/store';
 import { logout } from '../redux/userSlice';
+import { setLanguage } from '../redux/languageSlice';
 
 const Header: React.FC = () => {
     const { i18n } = useTranslation();
@@ -13,8 +14,14 @@ const Header: React.FC = () => {
     const dispatch = useDispatch<AppDispatch>();
     const [showMenu, setShowMenu] = useState(false);
 
+    // const changeLanguage = () => {
+    //     i18n.changeLanguage(i18n.language === 'en' ? 'de' : 'en');
+    // };
+    
     const changeLanguage = () => {
-        i18n.changeLanguage(i18n.language === 'en' ? 'de' : 'en');
+        const newLanguage = i18n.language === 'en' ? 'de' : 'en';
+        i18n.changeLanguage(newLanguage);
+        dispatch(setLanguage(newLanguage));
     };
 
     const handleLogout = () => {

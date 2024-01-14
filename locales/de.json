@@ -1,4 +1,25 @@
 {
+    "lag": {
+        "name": "de"
+    },
+    "login": {
+        "name": "Anmeldung"
+    },
+    "password": {
+        "name": "Passwort"
+    },
+    "username": {
+        "name": "Username"
+    },
+    "sign_up_question": {
+        "name": "Sie haben noch kein Konto?"
+    },
+    "login_question": {
+        "name": "Sie haben bereits ein Konto?"
+    },
+    "sign_up": {
+        "name": "Anmelden"
+    },
     "card": {
         "name": "Karte"
     },
