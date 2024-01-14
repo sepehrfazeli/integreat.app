@@ -1,10 +1,15 @@
+// LoginPage.tsx
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
+import { useDispatch } from 'react-redux';
+import { login } from '../redux/userSlice'; // Import the login action
+import { XCircleIcon } from '@heroicons/react/24/solid'; // Import the XIcon component
 
 const LoginPage: React.FC = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const router = useRouter();
+    const dispatch = useDispatch();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -20,7 +25,11 @@ const LoginPage: React.FC = () => {
 
         // Check the response
         if (response.ok) {
-            // If the login was successful, redirect to the home page
+            // If the login was successful, dispatch the login action
+            const user = await response.json();
+            dispatch(login(user.username)); // Pass only the username as the payload
+
+            // Then, redirect to the home page
             router.push('/');
         } else {
             // If the login failed, log the error and clear the password field
@@ -36,6 +45,12 @@ const LoginPage: React.FC = () => {
 
     return (
         <div className="flex flex-col items-center justify-center min-h-screen bg-gray-200 text-black">
+            <div className="absolute top-4 right-4">
+                <XCircleIcon 
+                    onClick={() => router.push('/')} // Navigate to the home page when the XIcon is clicked
+                    className="h-6 w-6 text-gray-500 cursor-pointer"
+                />
+            </div>
             <h1 className="text-4xl font-bold mb-8">Login</h1>
             <form onSubmit={handleSubmit} className="w-64">
                 <input

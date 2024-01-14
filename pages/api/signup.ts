@@ -3,7 +3,14 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import dbConnect from '../../utils/dbConnect';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-    const { client } = await dbConnect();
+    const dbConnection = await dbConnect();
+
+    if (!dbConnection) {
+        res.status(500).json({ status: 'Database connection failed' });
+        return;
+    }
+
+    const { client } = dbConnection;
 
     // Get the 'myUsers' collection
     const collection = client.db().collection('myUsers');

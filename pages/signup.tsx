@@ -1,5 +1,7 @@
+// SignupPage.tsx
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
+import { XCircleIcon } from '@heroicons/react/24/solid'; // Import the XIcon component
 
 const SignupPage: React.FC = () => {
     const [username, setUsername] = useState('');
@@ -37,6 +39,12 @@ const SignupPage: React.FC = () => {
 
     return (
         <div className="flex flex-col items-center justify-center min-h-screen bg-gray-200 text-black">
+            <div className="absolute top-4 right-4">
+                <XCircleIcon 
+                    onClick={() => router.push('/')} // Navigate to the home page when the XIcon is clicked
+                    className="h-6 w-6 text-gray-500 cursor-pointer"
+                />
+            </div>
             <h1 className="text-4xl font-bold mb-8">Sign Up</h1>
             <form onSubmit={handleSubmit} className="w-64">
                 <input
