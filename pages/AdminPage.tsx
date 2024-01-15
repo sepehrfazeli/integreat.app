@@ -1,52 +1,70 @@
 // AdminPage.tsx
 import React, { useState } from 'react';
-import { useRouter } from 'next/router'; // Import the useRouter hook
-import { XCircleIcon } from '@heroicons/react/24/solid'; // Import the XIcon component
+import { useRouter } from 'next/router';
+import { XCircleIcon } from '@heroicons/react/24/solid';
+import ReactQuill from 'react-quill'; // Import ReactQuill
+import 'react-quill/dist/quill.snow.css'; // Import the styles
 
 const AdminPage: React.FC = () => {
+    const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
-    const router = useRouter(); // Initialize the useRouter hook
+    const [visibility, setVisibility] = useState('Guests'); // New state variable for visibility
+    const router = useRouter();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Send a POST request to your API
         const response = await fetch('/api/addContent', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ content }),
+            body: JSON.stringify({ title, content, visibility }), // Include visibility in the data sent to the server
         });
 
-        // Check the response
         if (response.ok) {
-            // If the content was added successfully, clear the content field
+            setTitle('');
             setContent('');
+            setVisibility('Guests');
+            router.push('/'); // Redirect to the home page
         } else {
-            // If the content addition failed, log the error
             console.error('Content addition failed');
         }
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-200 text-black">
+        <div className="flex flex-col items-start justify-start min-h-screen bg-gray-200 text-black p-8">
             <div className="absolute top-4 right-4">
                 <XCircleIcon
-                    onClick={() => router.push('/')} // Navigate to the home page when the XIcon is clicked
+                    onClick={() => router.push('/')}
                     className="h-6 w-6 text-gray-500 cursor-pointer"
                 />
             </div>
             <h1 className="text-4xl font-bold mb-8">Admin Page</h1>
-            <form onSubmit={handleSubmit} className="w-64">
+            <form onSubmit={handleSubmit} className="w-full">
                 <input
                     type="text"
-                    placeholder="Content"
-                    value={content}
-                    onChange={(e) => setContent(e.target.value)}
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder="Title"
                     className="mb-4 w-full px-3 py-2 border border-gray-300 rounded-md"
                 />
-                <button type="submit" className="w-full px-3 py-2 bg-blue-600 text-white rounded-md">
+                <ReactQuill
+                    value={content}
+                    onChange={setContent}
+                    className="mb-4 w-full px-3 py-2 border border-gray-300 rounded-md overflow-auto"
+                    style={{ height: 'calc(50vh)' }}
+                />
+                <label className="block mb-2">Visibility:</label>
+                <select
+                    value={visibility}
+                    onChange={(e) => setVisibility(e.target.value)}
+                    className="mb-4 w-full px-3 py-2 border border-gray-300 rounded-md"
+                >
+                    <option value="Guests">Guests</option>
+                    <option value="Registered users">Registered users</option>
+                </select>
+                <button type="submit" className="mt-4 w-full px-3 py-2 bg-blue-600 text-white rounded-md">
                     Add Content
                 </button>
             </form>

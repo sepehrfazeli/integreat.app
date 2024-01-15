@@ -2,6 +2,9 @@
     "lag": {
         "name": "en"
     },
+    "logout": {
+        "name": "Logout"
+    },
     "login": {
         "name": "Login"
     },

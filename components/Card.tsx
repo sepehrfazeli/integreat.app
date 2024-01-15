@@ -1,6 +1,7 @@
 // components/Card.tsx
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import Link from 'next/link';
 
 interface CardProps {
     image: string;
@@ -8,14 +9,19 @@ interface CardProps {
 }
 
 const Card: React.FC<CardProps> = ({ image, name }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const translationExists = i18n.exists(`${name}.name`);
+    const displayName = translationExists ? t(`${name}.name`) : name;
+
     return (
-        <div className="flex flex-col items-center">
-            <div className="p-4 rounded-lg w-64 h-64 flex items-center justify-center">
-                <img src={image} alt={t(`${name}.name`)} className="w-full h-full object-cover" />
+        <Link href={`/${encodeURIComponent(name)}`}>
+            <div className="flex flex-col items-center">
+                <div className="p-4 rounded-lg w-64 h-64 flex items-center justify-center">
+                    <img src={image} alt={displayName} className="w-full h-full object-cover" />
+                </div>
+                <h2 className="font-bold text-xl mt-2">{displayName}</h2>
             </div>
-            <h2 className="font-bold text-xl mt-2">{t(`${name}.name`)}</h2>
-        </div>
+        </Link>
     );
 };
 

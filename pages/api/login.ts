@@ -24,7 +24,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const { client } = dbConnection;
 
   // Connect to the 'users' database
-  const db = client.db('users');
+  const db = client.db(process.env.DB_NAME);
 
   if (req.method === 'POST') {
     const { username, password } = req.body;

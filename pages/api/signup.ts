@@ -6,10 +6,10 @@ import pino from 'pino';
 const logger = pino({
     level: 'info',
     transport: {
-      target: 'pino-pretty',
-      options: {
-        colorize: true
-      }
+        target: 'pino-pretty',
+        options: {
+            colorize: true
+        }
     }
 })
 
@@ -23,8 +23,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const { client } = dbConnection;
 
+    // Connect to the 'users' database
+    const db = client.db(process.env.DB_NAME);
+
     // Get the 'myUsers' collection
-    const collection = client.db().collection('myUsers');
+    const collection = db.collection('myUsers');
 
     if (req.method === 'POST') {
         const { username, password, email } = req.body;
