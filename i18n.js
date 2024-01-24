@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 
 import en from './locales/en.json';
 import de from './locales/de.json';
+import fr from './locales/fr.json';
 
 i18n
     .use(initReactI18next)
@@ -10,6 +11,7 @@ i18n
         resources: {
             en: { translation: en },
             de: { translation: de },
+            fr: { translation: fr },
         },
         lng: 'en',
         fallbackLng: 'en',

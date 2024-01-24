@@ -13,12 +13,13 @@ const Header: React.FC = () => {
     const user = useSelector((state: RootState) => state.user);
     const dispatch = useDispatch<AppDispatch>();
     const [showMenu, setShowMenu] = useState(false);
+    const [showLanguageMenu, setShowLanguageMenu] = useState(false);
     const { t } = useTranslation();
 
-    const changeLanguage = () => {
-        const newLanguage = i18n.language === 'en' ? 'de' : 'en';
-        i18n.changeLanguage(newLanguage);
-        dispatch(setLanguage(newLanguage));
+    const changeLanguage = (lang: string) => {
+        i18n.changeLanguage(lang);
+        dispatch(setLanguage(lang));
+        setShowLanguageMenu(false);
     };
 
     const handleLogout = () => {
@@ -36,7 +37,7 @@ const Header: React.FC = () => {
             <div className="space-x-4">
                 {user.isLoggedIn ? (
                     <>
-                        <span>{user.username}</span>
+                        <span className="px-3 py-1 rounded text-white bg-gray-500">{user.username}</span>
                         <UserCircleIcon
                             onClick={() => setShowMenu(!showMenu)}
                             className="h-6 w-6 text-gray-500 inline cursor-pointer"
@@ -61,9 +62,24 @@ const Header: React.FC = () => {
                         <UserCircleIcon className="h-6 w-6 text-gray-500 inline cursor-pointer" />
                     </Link>
                 )}
-                <button onClick={changeLanguage}>
-                    <GlobeAltIcon className="h-6 w-6 text-gray-500 inline" />
-                </button>
+                <div className="relative inline-block text-left">
+                    <div>
+                        <button onClick={() => setShowLanguageMenu(!showLanguageMenu)}  type="button" >
+                            <GlobeAltIcon className="h-6 w-6 text-gray-500 inline   ml-2" />
+                            <span className="ml-2">{i18n.language.toUpperCase()}</span>
+                        </button>
+                    </div>
+
+                    {showLanguageMenu && (
+                        <div className="origin-top-right absolute right-0 mt-2 w-25 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5">
+                            <div className="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                                <button onClick={() => changeLanguage('en')} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">English</button>
+                                <button onClick={() => changeLanguage('de')} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Deutsch</button>
+                                <button onClick={() => changeLanguage('fr')} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Français</button>
+                            </div>
+                        </div>
+                    )}
+                </div>
             </div>
         </header>
     );

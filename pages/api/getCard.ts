@@ -18,8 +18,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   // Get the 'cards' collection
   const collection = db.collection('cards');
 
-  // Fetch the card with the specified title
-  const card = await collection.findOne({ title: req.query.title });
+  // Fetch the card with the specified title and language
+  const card = await collection.findOne({ title: req.query.title, language: req.query.language });
 
   res.status(200).json(card);
 }

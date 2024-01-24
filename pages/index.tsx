@@ -15,19 +15,19 @@ interface CardData {
 }
 
 const HomePage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const user = useSelector((state: RootState) => state.user);
   const [cards, setCards] = useState<CardData[]>([]);
 
   useEffect(() => {
     const fetchCards = async () => {
-      const response = await fetch('/api/getCards');
+      const response = await fetch(`/api/getCards?language=${i18n.language}`);
       const data = await response.json();
       setCards(data);
     };
 
     fetchCards();
-  }, []);
+  }, [i18n.language]);
 
   return (
     <div className="flex flex-col items-center bg-schema-bg min-h-screen text-black">

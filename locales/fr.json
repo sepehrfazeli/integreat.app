@@ -1,0 +1,42 @@
+{
+    "lag": {
+        "name": "fr"
+    },
+    "logout": {
+        "name": "Déconnexion"
+    },
+    "login": {
+        "name": "Connexion"
+    },
+    "password": {
+        "name": "Mot de passe"
+    },
+    "username": {
+        "name": "Nom d'utilisateur"
+    },
+    "sign_up_question": {
+        "name": "Vous n'avez pas de compte ?"
+    },
+    "login_question": {
+        "name": "Vous avez déjà un compte ?"
+    },
+    "sign_up": {
+        "name": "S'inscrire"
+    },
+    "card": {
+        "name": "Carte"
+    },
+    "Welcome": {
+        "name": "Bienvenue"
+    },
+    "Everyday life": {
+        "name": "Vie quotidienne"
+    },
+    "Health" : {
+        "name": "Santé"
+    },
+    "Local information" : {
+        "name": "Informations locales"
+    }
+}
+

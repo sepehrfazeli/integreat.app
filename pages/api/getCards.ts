@@ -19,7 +19,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const collection = db.collection('cards');
 
   // Fetch all cards from the 'cards' collection
-  const cards = await collection.find().toArray();
+  const cards = await collection.find({ language: req.query.language }).toArray();
 
   res.status(200).json(cards);
 }
