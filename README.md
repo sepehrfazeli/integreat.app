@@ -6,7 +6,7 @@ Sepehr, Fazeli Shahroudi, 12200627
 
 [Wiki Page](https://mygit.th-deg.de/sf07627/integreat.app/-/wikis/home)
 
-- [Project Description](https://mygit.th-deg.de/sf07627/integreat.app/-/wikis/home/project%20plan)
+- [Project Description](https://mygit.th-deg.de/sf07627/integreat.app/-/wikis/home/Project%20Description)
 
 - [Prerequisites](https://mygit.th-deg.de/sf07627/integreat.app/-/wikis/home/Prerequisites)
 
