@@ -13,7 +13,28 @@ const config: Config = {
         'gradient-conic':
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
-      backdropBlur: ['responsive'], // enable backdrop blur
+      fontFamily: {
+        'orator': ['Orator_Std_Medium', 'serif'],
+        'saira': ['Saira', 'sans-serif'],
+      },
+      fontSize: {
+        'h2': '28pt',
+        'base': '14px',
+      },
+      lineHeight: {
+        'base': '1.428571429',
+      },
+      colors: {
+        'dark-grey': '#313131',
+        'light-grey': '#434343',
+        'thd-blau': '#1a4273',
+        'donau-blau': '#009fe3',
+        'schema-bg': 'rgba(255, 255, 255, 0.9)',
+        'schema-color': 'var(--dark-grey)',
+      },
+      spacing: {
+        'lh': '1.4rem',
+      },
     },
   },
   plugins: [],

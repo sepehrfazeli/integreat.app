@@ -30,7 +30,7 @@ const HomePage: React.FC = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center bg-gray-200 min-h-screen text-black">
+    <div className="flex flex-col items-center bg-schema-bg min-h-screen text-black">
       <Header />
       <h1 className="text-4xl font-bold mb-4 mt-8">{t(`${"Local information"}.name`)}</h1>
       <div className="flex flex-wrap justify-center">
