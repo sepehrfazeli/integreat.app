@@ -4,12 +4,14 @@ import { useRouter } from 'next/router';
 import { XCircleIcon } from '@heroicons/react/24/solid';
 import ReactQuill from 'react-quill'; // Import ReactQuill
 import 'react-quill/dist/quill.snow.css'; // Import the styles
+import { useTranslation } from 'react-i18next';
 
 const AdminPage: React.FC = () => {
     const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
-    const [visibility, setVisibility] = useState('Guests'); // New state variable for visibility
+    const [visibility, setVisibility] = useState('Guests');
     const router = useRouter();
+    const { i18n } = useTranslation();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -19,7 +21,7 @@ const AdminPage: React.FC = () => {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ title, content, visibility }), // Include visibility in the data sent to the server
+            body: JSON.stringify({ title,language: i18n.language, content, visibility }),
         });
 
         if (response.ok) {

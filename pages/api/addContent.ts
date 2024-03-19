@@ -20,13 +20,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const collection = db.collection('cards');
 
   // Extract the content from the request body
-  const { title, content, visibility } = req.body;
+  const { title, language, content, visibility } = req.body;
 
   //sample image directory
   const imgDir = '/sample.png';
 
   // Insert the content into the 'content' collection
-  await collection.insertOne({ title, content, visibility, imgDir });
+  await collection.insertOne({ title, language, content, visibility, imgDir });
 
   res.status(200).json({ status: 'Content added' });
 }
